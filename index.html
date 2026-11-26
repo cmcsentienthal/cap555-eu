@@ -215,5 +215,180 @@ if ('serviceWorker' in navigator) {
   });
 }
 </script>
+<script data-plan="0">
+/* Cap555 - décor de Noël, jusqu'au 6 janvier inclus (demande de Christine, 26/11/2026).
+   Les mêmes sapins que dans Adèle (~/Adele/decor/sapin.js) traversent l'écran en tournant, avec leurs
+   boules rouges et or qui clignotent, et des étoiles jaunes à queue passent d'un bord à l'autre.
+   Dessinés sur une toile transparente, derrière le contenu, au-dessus du fond d'origine (qui ne change pas).
+   Rien ne s'affiche si l'appareil demande de réduire les animations, ni après le 6 janvier.
+   Pour retirer le décor : retirer ce bloc <script data-plan="0">. */
+(function () {
+  var fin = new Date(2027, 0, 7);                       // s'éteint le 7 janvier 2027 à 0 h
+  if (new Date() >= fin) return;
+  if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+  var toile = document.createElement("canvas");
+  toile.setAttribute("aria-hidden", "true");
+  toile.style.cssText = "position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:" +
+    (document.currentScript && document.currentScript.dataset.plan || "-1");
+  var cx = toile.getContext("2d");
+  if (!cx) return;
+  var W = 0, H = 0, dpr = 1, k = 1;
+  function taille() {
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var w = innerWidth, h = innerHeight;
+    W = toile.width = Math.round(w * dpr); H = toile.height = Math.round(h * dpr);
+    k = Math.max(.45, Math.min(1, Math.min(w, h) / 900));   // plus petits sur téléphone
+  }
+
+  var ROUGE = [226, 36, 46], OR = [255, 201, 60];
+
+  // ---- le sapin (étages, tronc, guirlande, étoile), dessiné une seule fois par taille
+  var image = null, tailleImage = 0;
+  function dessineSapin(H) {
+    var W = Math.round(H * .78), c = document.createElement("canvas"); c.width = W; c.height = H;
+    var g = c.getContext("2d"), m = W / 2;
+    g.fillStyle = "#6B3E1F"; g.fillRect(m - H * .055, H * .84, H * .11, H * .13);               // tronc
+    [[.14, .38, .20], [.28, .58, .29], [.45, .78, .37], [.62, .88, .45]].forEach(function (e, i) {
+      var h = e[0], b = e[1], l = e[2];
+      var gr = g.createLinearGradient(m - l * H, 0, m + l * H, 0);
+      gr.addColorStop(0, "#0F5A2C"); gr.addColorStop(.45, i % 2 ? "#2E9E52" : "#2A8F4A"); gr.addColorStop(1, "#0B4321");
+      g.fillStyle = gr; g.beginPath(); g.moveTo(m, h * H);
+      var n = 5 + i, y = b * H;                                                                  // bas festonné
+      g.lineTo(m + l * H, y);
+      for (var q = n; q >= 0; q--) { var x = m - l * H + (2 * l * H) * q / n; g.quadraticCurveTo(x + l * H / n, y + H * .035, x, y); }
+      g.closePath(); g.fill();
+    });
+    g.strokeStyle = "rgba(255, 215, 110, .75)"; g.lineWidth = Math.max(1, H * .012);           // guirlande dorée
+    [[.32, .14, .52, .24], [.50, .22, .70, .33], [.68, .30, .84, .41]].forEach(function (e) {
+      g.beginPath(); g.moveTo(m - e[1] * H, e[0] * H); g.quadraticCurveTo(m, (e[0] + e[2]) / 2 * H + H * .05, m + e[3] * H, e[2] * H); g.stroke();
+    });
+    g.fillStyle = "#FFD54A"; g.shadowColor = "#FFE9A0"; g.shadowBlur = H * .06; g.beginPath();  // étoile au sommet
+    for (var s = 0; s < 10; s++) {
+      var a = -Math.PI / 2 + s * Math.PI / 5, r = (s % 2 ? .035 : .085) * H;
+      g.lineTo(m + Math.cos(a) * r, H * .12 + Math.sin(a) * r);
+    }
+    g.closePath(); g.fill();
+    return c;
+  }
+  var BOULES = [[-.10, .34], [.11, .40], [-.20, .54], [.02, .50], [.21, .57], [-.29, .73], [-.08, .68],
+                [.13, .74], [.31, .78], [-.36, .87], [-.15, .86], [.06, .89], [.26, .91]]
+    .map(function (p, i) { return { x: p[0], y: p[1], c: i % 2 ? OR : ROUGE, ph: i * 1.9, v: 1.6 + (i % 3) * .5 }; });
+
+  // ---- quatre trajets, comme dans Adèle ; un nouveau sapin toutes les 10 s
+  var TRAJETS = ["bord", "diagDroite", "diagGauche", "milieu"], dernier = "", passages = [], prochain = 0, premiers = 0;
+  function nouveau() {
+    var sens = Math.random() < .5 ? 1 : -1, t = Math.round(160 * k * dpr), m = t, sorte, a, b;
+    do { sorte = TRAJETS[Math.floor(Math.random() * TRAJETS.length)]; } while (sorte === dernier);
+    dernier = sorte;
+    if (sorte === "bord") {
+      var y0 = H * (Math.random() < .5 ? .10 + Math.random() * .14 : .76 + Math.random() * .14);
+      a = [-m, y0]; b = [W + m, y0 + (Math.random() - .5) * H * .12];
+    } else if (sorte === "milieu") {
+      var y1 = H * (.44 + Math.random() * .12); a = [-m, y1]; b = [W + m, y1 + (Math.random() - .5) * H * .08];
+    } else {
+      var cote = sorte === "diagDroite";
+      a = [W * (cote ? .70 + Math.random() * .06 : .24 - Math.random() * .06), -m];
+      b = [W * (cote ? 1 : 0) + (cote ? m : -m), H + m];
+    }
+    if (sens < 0) { var z = a; a = b; b = z; }
+    return { sens: sens, taille: t, a: a, b: b, t0: performance.now(), duree: 32000 + Math.random() * 10000,
+             a0: Math.random() * 6.28, ph: Math.random() * 6.28 };
+  }
+  function dessineUn(p, maintenant) {
+    var t = (maintenant - p.t0) / p.duree;
+    if (!image || tailleImage !== p.taille) { image = dessineSapin(p.taille); tailleImage = p.taille; }
+    var dx = p.b[0] - p.a[0], dy = p.b[1] - p.a[1], L = Math.hypot(dx, dy) || 1;
+    var flotte = Math.sin(t * Math.PI * 2) * p.taille * .15;
+    var x = p.a[0] + dx * t - dy / L * flotte, y = p.a[1] + dy * t + dx / L * flotte;
+    var angle = p.a0 + p.sens * (maintenant - p.t0) / 1000 * (2 * Math.PI / 24);   // un tour en 24 s
+    var Hs = p.taille, s = maintenant / 1000;
+    cx.save(); cx.translate(x, y); cx.rotate(angle); cx.globalAlpha = 1;
+    cx.drawImage(image, -image.width / 2, -Hs / 2);
+    BOULES.forEach(function (b) {
+      var allume = .5 + .5 * Math.sin(s * b.v + b.ph + p.ph), bx = b.x * Hs, by = (b.y - .5) * Hs, r = Hs * .032;
+      var R = b.c[0], V = b.c[1], B = b.c[2];
+      cx.globalAlpha = .55 * allume;
+      var h = cx.createRadialGradient(bx, by, 0, bx, by, r * 3.4);
+      h.addColorStop(0, "rgba(" + R + "," + V + "," + B + ",1)"); h.addColorStop(1, "rgba(" + R + "," + V + "," + B + ",0)");
+      cx.fillStyle = h; cx.beginPath(); cx.arc(bx, by, r * 3.4, 0, 6.2832); cx.fill();
+      cx.globalAlpha = 1;
+      var q = .45 + .55 * allume;
+      cx.fillStyle = "rgb(" + Math.round(R * q) + "," + Math.round(V * q) + "," + Math.round(B * q) + ")";
+      cx.beginPath(); cx.arc(bx, by, r, 0, 6.2832); cx.fill();
+      cx.fillStyle = "rgba(255,255,255," + (.25 + .5 * allume) + ")";
+      cx.beginPath(); cx.arc(bx - r * .35, by - r * .35, r * .3, 0, 6.2832); cx.fill();
+    });
+    cx.restore();
+  }
+
+  // ---- étoiles jaunes à queue : une toutes les 4 à 8 s, d'un bord à un autre, en tournant
+  function branches(r) {
+    cx.beginPath();
+    for (var q = 0; q < 10; q++) { var a = -Math.PI / 2 + q * Math.PI / 5, l = q % 2 ? r * .42 : r; cx.lineTo(Math.cos(a) * l, Math.sin(a) * l); }
+    cx.closePath();
+  }
+  function etoileDoree(x, y, r, angle, brille) {
+    cx.save(); cx.translate(x, y); cx.rotate(angle);
+    cx.globalAlpha = .25 + .45 * brille;
+    var g = cx.createRadialGradient(0, 0, 0, 0, 0, r * 2.6);
+    g.addColorStop(0, "rgba(255,233,160,1)"); g.addColorStop(1, "rgba(255,213,74,0)");
+    cx.fillStyle = g; cx.beginPath(); cx.arc(0, 0, r * 2.6, 0, 6.2832); cx.fill();
+    cx.globalAlpha = .7 + .3 * brille; cx.fillStyle = "#FFD54A";
+    branches(r * (.9 + .12 * brille)); cx.fill();
+    cx.restore();
+  }
+  var enRoute = [], suivante = 0;                        // la première étoile part dès l'ouverture
+  function bordAuHasard(m) {
+    var c = Math.floor(Math.random() * 4), u = Math.random();
+    return c === 0 ? [-m, H * u] : c === 1 ? [W + m, H * u] : c === 2 ? [W * u, -m] : [W * u, H + m];
+  }
+  function voyageuses(maintenant) {
+    if (maintenant >= suivante) {
+      var r = (14 + Math.random() * 10) * k * dpr, m = r * 3, a = bordAuHasard(m), b = bordAuHasard(m);
+      for (var q = 0; q < 10 && Math.hypot(b[0] - a[0], b[1] - a[1]) < Math.min(W, H) * .8; q++) b = bordAuHasard(m);
+      enRoute.push({ a: a, b: b, r: r, t0: maintenant, duree: 14000 + Math.random() * 10000, a0: Math.random() * 6.28,
+                     tour: (Math.random() < .5 ? 1 : -1) * (.6 + Math.random() * .8), ph: Math.random() * 6.28 });
+      suivante = maintenant + 4000 + Math.random() * 4000;
+    }
+    enRoute = enRoute.filter(function (e) { return maintenant - e.t0 < e.duree; });
+    var s = maintenant / 1000;
+    enRoute.forEach(function (e) {
+      var t = (maintenant - e.t0) / e.duree, x = e.a[0] + (e.b[0] - e.a[0]) * t, y = e.a[1] + (e.b[1] - e.a[1]) * t;
+      var dx = e.b[0] - e.a[0], dy = e.b[1] - e.a[1], L = Math.hypot(dx, dy) || 1, q = e.r * 7;
+      var tr = cx.createLinearGradient(x, y, x - dx / L * q, y - dy / L * q);                    // la queue
+      tr.addColorStop(0, "rgba(255,213,74,.55)"); tr.addColorStop(1, "rgba(255,213,74,0)");
+      cx.globalAlpha = 1; cx.strokeStyle = tr; cx.lineWidth = e.r * .5; cx.lineCap = "round";
+      cx.beginPath(); cx.moveTo(x, y); cx.lineTo(x - dx / L * q, y - dy / L * q); cx.stroke();
+      etoileDoree(x, y, e.r, e.a0 + e.tour * (maintenant - e.t0) / 1000, .5 + .5 * Math.sin(s * 2.2 + e.ph));
+    });
+    cx.globalAlpha = 1;
+  }
+
+  function image_suivante() {
+    var maintenant = performance.now();
+    cx.clearRect(0, 0, W, H);
+    // à l'ouverture : le premier sapin est déjà entré dans l'écran, le deuxième suit 4 s après, puis un toutes les 10 s
+    if (maintenant >= prochain) {
+      var p = nouveau(); if (premiers === 0) p.t0 -= p.duree * .12;
+      passages.push(p); prochain = maintenant + (premiers++ === 0 ? 4000 : 10000); }
+    passages = passages.filter(function (p) { return maintenant - p.t0 < p.duree; });
+    passages.forEach(function (p) { dessineUn(p, maintenant); });
+    voyageuses(maintenant);
+    requestAnimationFrame(image_suivante);
+  }
+  // onglet caché puis revenu : on repart proprement au lieu de tout lâcher d'un coup
+  document.addEventListener("visibilitychange", function () {
+    if (!document.hidden) { var n = performance.now(); prochain = Math.max(prochain, n + 1500); suivante = Math.max(suivante, n + 1000); }
+  });
+  function demarre() {
+    document.body.appendChild(toile); taille();
+    addEventListener("resize", taille);
+    requestAnimationFrame(image_suivante);
+  }
+  if (document.body) demarre(); else document.addEventListener("DOMContentLoaded", demarre);
+  window.noelMaintenant = function () { prochain = 0; suivante = 0; };   // pour l'essai : un sapin et une étoile tout de suite
+})();
+</script>
 </body>
 </html>
