@@ -28,9 +28,10 @@
 :root{
   --bg:#FFF8E7; --bg2:#FFF1CC; --card:#FFFFFF; --ink:#2B2A52; --soft:#5E5C86; --line:#F3DFA8;
   --grad:linear-gradient(120deg,#FFD21F 0%,#FF9A1F 38%,#F0433A 72%,#E8306B 100%);
-  --gradG:linear-gradient(120deg,#C6E82E 0%,#3CC24E 55%,#149A6B 100%);
+  /* gradG et gradR foncés le 30/11/2026 : texte blanc lisible partout (contraste 4,6 minimum) */
+  --gradG:linear-gradient(120deg,#2A7D1E 0%,#298636 55%,#11835B 100%);
   --gradY:linear-gradient(120deg,#FFE45C 0%,#FFB21F 100%);
-  --gradR:linear-gradient(120deg,#FF9A1F 0%,#F0433A 60%,#E8306B 100%);
+  --gradR:linear-gradient(120deg,#CC4A00 0%,#E61C11 60%,#E3195A 100%);
   --shadow:0 6px 22px rgba(240,120,30,.16);
   --star:transparent; --filante:transparent;
 }
@@ -96,6 +97,9 @@ h1{font-family:Georgia,"Noto Serif","DejaVu Serif",serif;font-size:1.8rem;margin
 .a2{background:var(--gradY);color:#5A2B00;text-shadow:none}
 .a3{background:var(--gradG)}
 
+.ailleurs{margin:26px auto 0;max-width:640px;color:var(--ink);font-size:.96rem;text-align:center}
+.ailleurs a{color:var(--ink);font-weight:700;text-decoration-color:#F0433A;text-underline-offset:3px}
+html[data-theme="dark"] .ailleurs a{text-decoration-color:#FFD21F}
 .pied{margin-top:30px;color:var(--soft);font-size:.92rem;text-align:center}
 .pied a{color:#F0433A;font-weight:600;text-underline-offset:3px}
 html[data-theme="dark"] .pied a{color:#FFD21F}
@@ -149,6 +153,9 @@ html[data-theme="dark"] .pied a{color:#FFD21F}
     </a>
 
   </nav>
+
+  <p class="ailleurs">Et pour vous détendre ou explorer la perception, l'association Cap555 propose aussi des outils gratuits sur
+    <a href="https://cap555.fr/outils-perception.html">cap555.fr</a> : cohérence cardiaque, minuteur de relaxation, bruits de couleur, dream machine…</p>
 
   <p class="pied">
     Proposées gracieusement par Christine-Marie de <a href="https://cap555.fr/">Cap555</a>
