@@ -23,6 +23,16 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#FFF8E7">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#07103A">
+<meta name="color-scheme" content="light dark">
+<script>
+// Thème posé avant l'affichage : pas d'éclair crème à l'ouverture en mode sombre.
+(function(){
+  var memo = null;
+  try { memo = localStorage.getItem('theme-cap555'); } catch(e) {}
+  var sombre = memo ? memo === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+  document.documentElement.setAttribute('data-theme', sombre ? 'dark' : 'light');
+})();
+</script>
 
 <style>
 :root{
@@ -34,8 +44,10 @@
   --gradR:linear-gradient(120deg,#CC4A00 0%,#E61C11 60%,#E3195A 100%);
   --shadow:0 6px 22px rgba(240,120,30,.16);
   --star:transparent; --filante:transparent;
+  color-scheme:light;
 }
 html[data-theme="dark"]{
+  color-scheme:dark;
   --bg:#07103A; --bg2:#122268; --card:rgba(14,28,92,.74); --ink:#F4F8FF; --soft:#BCD0FF;
   --line:rgba(150,185,255,.30);
   --shadow:0 8px 30px rgba(2,6,34,.55),0 0 0 1px rgba(150,185,255,.16);
@@ -101,7 +113,7 @@ h1{font-family:Georgia,"Noto Serif","DejaVu Serif",serif;font-size:1.8rem;margin
 .ailleurs a{color:var(--ink);font-weight:700;text-decoration-color:#F0433A;text-underline-offset:3px}
 html[data-theme="dark"] .ailleurs a{text-decoration-color:#FFD21F}
 .pied{margin-top:30px;color:var(--soft);font-size:.92rem;text-align:center}
-.pied a{color:#F0433A;font-weight:600;text-underline-offset:3px}
+.pied a{color:#C8261E;font-weight:600;text-underline-offset:3px}
 html[data-theme="dark"] .pied a{color:#FFD21F}
 
 @media (max-width:620px){
@@ -124,6 +136,7 @@ html[data-theme="dark"] .pied a{color:#FFD21F}
             aria-label="Basculer entre le mode clair et le mode sombre">🌙</button>
   </header>
 
+  <main>
   <section class="intro">
     <h2>Gratuites, sans compte, sans publicité</h2>
     <p>Aucune de ces applis ne demande d'inscription et aucune ne collecte de données.
@@ -156,20 +169,20 @@ html[data-theme="dark"] .pied a{color:#FFD21F}
 
   <p class="ailleurs">Et pour vous détendre ou explorer la perception, l'association Cap555 propose aussi des outils gratuits sur
     <a href="https://cap555.fr/outils-perception.html">cap555.fr</a> : cohérence cardiaque, minuteur de relaxation, bruits de couleur, dream machine…</p>
+  </main>
 
-  <p class="pied">
+  <footer class="pied">
     Proposées gracieusement par Christine-Marie de <a href="https://cap555.fr/">Cap555</a>
-  </p>
+  </footer>
 </div>
 
 <script>
-// Thème : préférence enregistrée, sinon celle du système.
+// Thème : préférence enregistrée, sinon celle du système (déjà posé dans <head>).
 (function(){
   var html = document.documentElement, btn = document.getElementById('bascule');
   var memo = null;
   try { memo = localStorage.getItem('theme-cap555'); } catch(e) {}
-  var sombre = memo ? memo === 'dark'
-    : window.matchMedia('(prefers-color-scheme: dark)').matches;
+  var sombre = html.getAttribute('data-theme') === 'dark';
 
   function applique(){
     html.setAttribute('data-theme', sombre ? 'dark' : 'light');
@@ -180,10 +193,21 @@ html[data-theme="dark"] .pied a{color:#FFD21F}
 
   btn.addEventListener('click', function(){
     sombre = !sombre;
+    memo = sombre ? 'dark' : 'light';
     applique();
-    try { localStorage.setItem('theme-cap555', sombre ? 'dark' : 'light'); } catch(e) {}
+    try { localStorage.setItem('theme-cap555', memo); } catch(e) {}
     if (sombre) ciel();
   });
+
+  // Sans choix enregistré, la page suit le téléphone ou l'ordinateur quand il change de mode.
+  var systeme = window.matchMedia('(prefers-color-scheme: dark)');
+  function suitSysteme(e){
+    if (memo) return;
+    sombre = e.matches;
+    applique();
+    if (sombre) ciel();
+  }
+  if (systeme.addEventListener) systeme.addEventListener('change', suitSysteme);
 
   // Étoiles : dessinées une seule fois, au premier passage en mode sombre.
   var fait = false;

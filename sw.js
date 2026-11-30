@@ -6,7 +6,7 @@
  *  gardent l'ancien contenu en cache, et tu n'as aucun moyen de le voir.
  * ════════════════════════════════════════════════════════════════════
  */
-const VERSION = '2.01.03';
+const VERSION = '2.00.03';
 
 const CACHE = `cap555-eu-${VERSION}`;
 
