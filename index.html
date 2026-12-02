@@ -422,5 +422,13 @@ if ('serviceWorker' in navigator) {
   window.noelMaintenant = function () { prochain = 0; suivante = 0; };   // pour l'essai : un sapin et une étoile tout de suite
 })();
 </script>
+<!-- Compteur de visites GoatCounter (site cap555eu), domaine ajouté au chemin -->
+<script>
+    window.goatcounter = {
+        path: function(p) { return location.host + p }
+    }
+</script>
+<script data-goatcounter="https://cap555eu.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
