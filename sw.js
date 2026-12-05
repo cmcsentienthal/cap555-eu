@@ -6,13 +6,14 @@
  *  gardent l'ancien contenu en cache, et tu n'as aucun moyen de le voir.
  * ════════════════════════════════════════════════════════════════════
  */
-const VERSION = '2.00.07';
+const VERSION = '2.00.08';
 
 const CACHE = `cap555-eu-${VERSION}`;
 
 const A_PRECHARGER = [
   './',
   './index.html',
+  './mentions.html',
   './manifest.json',
   './icon-192.png',
   './icon-512.png',

@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mentions légales | Cap555.eu</title>
+<meta name="description" content="Mentions légales de cap555.eu et de ses applis : hébergement, données personnelles, mesure d’audience et intelligence artificielle.">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Cap555">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Mentions légales | Cap555.eu">
+<meta property="og:description" content="Hébergement, données personnelles, mesure d’audience et intelligence artificielle.">
+<meta property="og:url" content="https://cap555.eu/mentions.html">
+<link rel="canonical" href="https://cap555.eu/mentions.html">
+<meta property="og:image" content="https://cap555.eu/partage.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Mentions légales de Cap555.eu">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#FFF8E7">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#07103A">
+<meta name="color-scheme" content="light dark">
+<script>
+// Thème posé avant l'affichage : pas d'éclair crème à l'ouverture en mode sombre.
+(function(){
+  var memo = null;
+  try { memo = localStorage.getItem('theme-cap555'); } catch(e) {}
+  var sombre = memo ? memo === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+  document.documentElement.setAttribute('data-theme', sombre ? 'dark' : 'light');
+})();
+</script>
+
+<style>
+:root{
+  --bg:#FFF8E7; --bg2:#FFF1CC; --card:#FFFFFF; --ink:#2B2A52; --soft:#5E5C86; --line:#F3DFA8;
+  --grad:linear-gradient(120deg,#FFD21F 0%,#FF9A1F 38%,#F0433A 72%,#E8306B 100%);
+  /* gradG et gradR foncés le 30/11/2026 : texte blanc lisible partout (contraste 4,6 minimum) */
+  --gradG:linear-gradient(120deg,#2A7D1E 0%,#298636 55%,#11835B 100%);
+  --gradY:linear-gradient(120deg,#FFE45C 0%,#FFB21F 100%);
+  --gradR:linear-gradient(120deg,#CC4A00 0%,#E61C11 60%,#E3195A 100%);
+  --shadow:0 6px 22px rgba(240,120,30,.16);
+  --star:transparent; --filante:transparent;
+  color-scheme:light;
+}
+html[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#07103A; --bg2:#122268; --card:rgba(14,28,92,.74); --ink:#F4F8FF; --soft:#BCD0FF;
+  --line:rgba(150,185,255,.30);
+  --shadow:0 8px 30px rgba(2,6,34,.55),0 0 0 1px rgba(150,185,255,.16);
+  --star:#9CC4FF; --filante:#CFE2FF;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",Ubuntu,sans-serif;
+  font-size:17px;line-height:1.55;transition:background .4s}
+html[data-theme="light"] body{
+  background:radial-gradient(1200px 500px at 85% -10%,#FFE9A8 0%,transparent 60%),
+             radial-gradient(900px 480px at -10% 10%,#FFD9C2 0%,transparent 55%),var(--bg)}
+html[data-theme="dark"] body{
+  background:radial-gradient(1100px 620px at 78% -8%,rgba(58,96,214,.55) 0%,transparent 62%),
+             radial-gradient(900px 460px at 12% 108%,rgba(214,58,104,.18) 0%,transparent 62%),
+             linear-gradient(180deg,#040A2B 0%,#081545 38%,#0E2270 72%,#17338F 100%);
+  background-attachment:fixed}
+
+/* ciel étoilé, visible en mode sombre seulement */
+#ciel{position:fixed;inset:0;pointer-events:none;z-index:0;display:none;overflow:hidden}
+html[data-theme="dark"] #ciel{display:block}
+.et{position:absolute;width:2px;height:2px;border-radius:50%;background:var(--star);
+  box-shadow:0 0 6px 1px var(--star);animation:scintille 3.4s ease-in-out infinite}
+.et.g{width:3px;height:3px}
+@keyframes scintille{0%,100%{opacity:.18;transform:scale(.7)}50%{opacity:1;transform:scale(1)}}
+.filante{position:absolute;width:140px;height:2px;border-radius:2px;
+  background:linear-gradient(90deg,transparent,var(--filante));opacity:0;
+  animation:file 9s linear infinite}
+@keyframes file{
+  0%{opacity:0;transform:translate(0,0) rotate(28deg)}
+  4%{opacity:.95}
+  14%{opacity:0;transform:translate(420px,220px) rotate(28deg)}
+  100%{opacity:0;transform:translate(420px,220px) rotate(28deg)}}
+@media (prefers-reduced-motion:reduce){.et,.filante{animation:none}.filante{opacity:0}}
+
+.wrap{position:relative;z-index:1;max-width:920px;margin:0 auto;padding:0 16px 72px}
+header.top{display:flex;align-items:center;gap:14px;padding:22px 0 4px}
+.grow{flex:1;min-width:0}
+h1{font-family:Georgia,"Noto Serif","DejaVu Serif",serif;font-size:1.8rem;margin:0;line-height:1.12}
+.sub{color:var(--soft);font-size:.9rem;margin-top:4px}
+.iconbtn{border:0;background:var(--card);color:var(--ink);width:46px;height:46px;
+  border-radius:50%;font-size:1.25rem;cursor:pointer;box-shadow:var(--shadow);flex:none}
+
+.intro{margin:20px 0 22px}
+.intro h2{margin:0 0 5px;font-family:Georgia,"Noto Serif",serif;font-size:1.3rem;color:var(--ink)}
+.intro p{margin:0;font-size:.96rem;color:var(--soft)}
+
+.grille{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
+.appli{display:flex;flex-direction:column;gap:6px;padding:20px;border-radius:22px;
+  color:#fff;text-decoration:none;box-shadow:var(--shadow);min-height:150px;
+  text-shadow:0 1px 2px rgba(60,20,0,.35);transition:transform .15s}
+.appli:hover,.appli:focus-visible{transform:translateY(-3px);
+  outline:3px solid var(--ink);outline-offset:3px}
+.appli .nom{font-family:Georgia,"Noto Serif",serif;font-weight:700;font-size:1.22rem;line-height:1.18}
+.appli .quoi{font-size:.92rem;line-height:1.4;flex:1}
+.appli .ouvrir{font-weight:800;font-size:.9rem;letter-spacing:.02em}
+.a1{background:var(--gradR)}
+.a2{background:var(--gradY);color:#5A2B00;text-shadow:none}
+.a3{background:var(--gradG)}
+.a4{background:linear-gradient(120deg,#0E3B2A 0%,#13623F 50%,#9E1C22 100%)}   /* 04/12 : Compteur de mailles, couleurs de l'appli */
+
+.ailleurs{margin:26px auto 0;max-width:640px;color:var(--ink);font-size:.96rem;text-align:center}
+.ailleurs a{color:var(--ink);font-weight:700;text-decoration-color:#F0433A;text-underline-offset:3px}
+html[data-theme="dark"] .ailleurs a{text-decoration-color:#FFD21F}
+.pied{margin-top:30px;color:var(--soft);font-size:.92rem;text-align:center}
+.pied a{color:#C8261E;font-weight:600;text-underline-offset:3px}
+html[data-theme="dark"] .pied a{color:#FFD21F}
+
+.legal{margin:22px 0 0}
+.legal section{background:var(--card);border-radius:22px;box-shadow:var(--shadow);padding:18px 20px;margin:0 0 16px}
+.legal h2{margin:0 0 6px;font-family:Georgia,"Noto Serif",serif;font-size:1.2rem}
+.legal p{margin:0 0 8px}
+.legal p:last-child{margin-bottom:0}
+.legal a{color:var(--ink);font-weight:600;text-underline-offset:3px}
+.retour{display:inline-block;margin-top:6px;font-weight:700;color:var(--ink)}
+@media (max-width:620px){
+  body{font-size:16px}
+  h1{font-size:1.45rem}
+  .grille{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div id="ciel" aria-hidden="true"></div>
+
+<div class="wrap">
+  <header class="top">
+    <div class="grow">
+      <h1>Mentions légales</h1>
+      <div class="sub"><a class="retour" href="./">← Les applis de Cap555.eu</a></div>
+    </div>
+    <button class="iconbtn" id="bascule" type="button"
+            aria-label="Basculer entre le mode clair et le mode sombre">🌙</button>
+  </header>
+
+  <main class="legal">
+    <section>
+      <h2>Éditrice</h2>
+      <p>Ce site et ses applis sont publiés à titre non professionnel. Conformément à l’article 1-1 de la loi n° 2004-575 du 21 juin 2004 pour la confiance dans l’économie numérique, l’éditrice a choisi de ne pas publier ses coordonnées : elles ont été communiquées à l’hébergeur.</p>
+    </section>
+
+    <section>
+      <h2>Hébergement</h2>
+      <p>GitHub, Inc. (service GitHub Pages)<br>
+         88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis.</p>
+      <p>GitHub enregistre l’adresse IP des visiteurs pour des raisons de sécurité.</p>
+    </section>
+
+    <section>
+      <h2>Données personnelles</h2>
+      <p>Aucune appli ne demande d’inscription ni de compte. Ce que vous saisissez (fiches, tirages, motifs, ouvrages, photos) reste enregistré dans votre propre appareil, dans le stockage de votre navigateur. Rien n’est envoyé à l’éditrice ni à personne d’autre.</p>
+      <p>Pour tout effacer, il suffit de supprimer les données du site dans les réglages de votre navigateur.</p>
+      <p>Le Compteur de mailles utilise le micro seulement après votre accord. La voix est reconnue dans votre appareil : elle n’est ni enregistrée ni envoyée.</p>
+    </section>
+
+    <section>
+      <h2>Mesure d’audience</h2>
+      <p>Le nombre de visites est compté avec GoatCounter, sans cookie et sans conserver votre adresse IP. Ces statistiques sont anonymes et servent seulement à savoir quelles pages sont consultées. Les données sont hébergées dans l’Union européenne (Finlande et Allemagne).</p>
+    </section>
+
+    <section>
+      <h2>Intelligence artificielle</h2>
+      <p>Applis générées avec l’aide de l’IA.</p>
+    </section>
+  </main>
+
+  <footer class="pied">
+    Proposées gracieusement par Christine-Marie de <a href="https://cap555.fr/">Cap555</a><br>
+    <small>Applis générées avec l’aide de l’IA.</small>
+  </footer>
+</div>
+
+<script>
+// Thème : préférence enregistrée, sinon celle du système (déjà posé dans <head>).
+(function(){
+  var html = document.documentElement, btn = document.getElementById('bascule');
+  var memo = null;
+  try { memo = localStorage.getItem('theme-cap555'); } catch(e) {}
+  var sombre = html.getAttribute('data-theme') === 'dark';
+
+  function applique(){
+    html.setAttribute('data-theme', sombre ? 'dark' : 'light');
+    btn.textContent = sombre ? '☀️' : '🌙';
+    btn.setAttribute('aria-pressed', String(sombre));
+  }
+  applique();
+
+  btn.addEventListener('click', function(){
+    sombre = !sombre;
+    memo = sombre ? 'dark' : 'light';
+    applique();
+    try { localStorage.setItem('theme-cap555', memo); } catch(e) {}
+    if (sombre) ciel();
+  });
+
+  // Sans choix enregistré, la page suit le téléphone ou l'ordinateur quand il change de mode.
+  var systeme = window.matchMedia('(prefers-color-scheme: dark)');
+  function suitSysteme(e){
+    if (memo) return;
+    sombre = e.matches;
+    applique();
+    if (sombre) ciel();
+  }
+  if (systeme.addEventListener) systeme.addEventListener('change', suitSysteme);
+
+  // Étoiles : dessinées une seule fois, au premier passage en mode sombre.
+  var fait = false;
+  function ciel(){
+    if (fait) return;
+    fait = true;
+    var c = document.getElementById('ciel'), frag = document.createDocumentFragment();
+    for (var i = 0; i < 70; i++){
+      var e = document.createElement('div');
+      e.className = 'et' + (Math.random() < 0.28 ? ' g' : '');
+      e.style.left = (Math.random() * 100).toFixed(2) + '%';
+      e.style.top  = (Math.random() * 100).toFixed(2) + '%';
+      e.style.animationDelay = (Math.random() * 3.4).toFixed(2) + 's';
+      frag.appendChild(e);
+    }
+    for (var j = 0; j < 2; j++){
+      var f = document.createElement('div');
+      f.className = 'filante';
+      f.style.left = (Math.random() * 55).toFixed(2) + '%';
+      f.style.top  = (Math.random() * 35).toFixed(2) + '%';
+      f.style.animationDelay = (3 + j * 4.5).toFixed(2) + 's';
+      frag.appendChild(f);
+    }
+    c.appendChild(frag);
+  }
+  if (sombre) ciel();
+})();
+
+// Service worker : permet l'installation sur téléphone et le hors-ligne.
+// Enregistré après le chargement, pour ne pas ralentir l'affichage.
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function(){
+    navigator.serviceWorker.register('sw.js').catch(function(e){
+      console.warn('Service worker non enregistré :', e);
+    });
+  });
+}
+</script>
+<script data-plan="0">
+/* Cap555 - décor de Noël, jusqu'au 6 janvier inclus (demande de Christine, 26/11/2026).
+   Les mêmes sapins que dans Adèle (~/Adele/decor/sapin.js) traversent l'écran en tournant, avec leurs
+   boules rouges et or qui clignotent, et des étoiles jaunes à queue passent d'un bord à l'autre.
+   Dessinés sur une toile transparente, derrière le contenu, au-dessus du fond d'origine (qui ne change pas).
+   Rien ne s'affiche si l'appareil demande de réduire les animations, ni après le 6 janvier.
+   Pour retirer le décor : retirer ce bloc <script data-plan="0">. */
+(function () {
+  var fin = new Date(2027, 0, 7);                       // s'éteint le 7 janvier 2027 à 0 h
+  if (new Date() >= fin) return;
+  if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+  var toile = document.createElement("canvas");
+  toile.setAttribute("aria-hidden", "true");
+  toile.style.cssText = "position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:" +
+    (document.currentScript && document.currentScript.dataset.plan || "-1");
+  var cx = toile.getContext("2d");
+  if (!cx) return;
+  var W = 0, H = 0, dpr = 1, k = 1;
+  function taille() {
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var w = innerWidth, h = innerHeight;
+    W = toile.width = Math.round(w * dpr); H = toile.height = Math.round(h * dpr);
+    k = Math.max(.45, Math.min(1, Math.min(w, h) / 900));   // plus petits sur téléphone
+  }
+
+  var ROUGE = [226, 36, 46], OR = [255, 201, 60];
+
+  // ---- le sapin (étages, tronc, guirlande, étoile), dessiné une seule fois par taille
+  var image = null, tailleImage = 0;
+  function dessineSapin(H) {
+    var W = Math.round(H * .78), c = document.createElement("canvas"); c.width = W; c.height = H;
+    var g = c.getContext("2d"), m = W / 2;
+    g.fillStyle = "#6B3E1F"; g.fillRect(m - H * .055, H * .84, H * .11, H * .13);               // tronc
+    [[.14, .38, .20], [.28, .58, .29], [.45, .78, .37], [.62, .88, .45]].forEach(function (e, i) {
+      var h = e[0], b = e[1], l = e[2];
+      var gr = g.createLinearGradient(m - l * H, 0, m + l * H, 0);
+      gr.addColorStop(0, "#0F5A2C"); gr.addColorStop(.45, i % 2 ? "#2E9E52" : "#2A8F4A"); gr.addColorStop(1, "#0B4321");
+      g.fillStyle = gr; g.beginPath(); g.moveTo(m, h * H);
+      var n = 5 + i, y = b * H;                                                                  // bas festonné
+      g.lineTo(m + l * H, y);
+      for (var q = n; q >= 0; q--) { var x = m - l * H + (2 * l * H) * q / n; g.quadraticCurveTo(x + l * H / n, y + H * .035, x, y); }
+      g.closePath(); g.fill();
+    });
+    g.strokeStyle = "rgba(255, 215, 110, .75)"; g.lineWidth = Math.max(1, H * .012);           // guirlande dorée
+    [[.32, .14, .52, .24], [.50, .22, .70, .33], [.68, .30, .84, .41]].forEach(function (e) {
+      g.beginPath(); g.moveTo(m - e[1] * H, e[0] * H); g.quadraticCurveTo(m, (e[0] + e[2]) / 2 * H + H * .05, m + e[3] * H, e[2] * H); g.stroke();
+    });
+    g.fillStyle = "#FFD54A"; g.shadowColor = "#FFE9A0"; g.shadowBlur = H * .06; g.beginPath();  // étoile au sommet
+    for (var s = 0; s < 10; s++) {
+      var a = -Math.PI / 2 + s * Math.PI / 5, r = (s % 2 ? .035 : .085) * H;
+      g.lineTo(m + Math.cos(a) * r, H * .12 + Math.sin(a) * r);
+    }
+    g.closePath(); g.fill();
+    return c;
+  }
+  var BOULES = [[-.10, .34], [.11, .40], [-.20, .54], [.02, .50], [.21, .57], [-.29, .73], [-.08, .68],
+                [.13, .74], [.31, .78], [-.36, .87], [-.15, .86], [.06, .89], [.26, .91]]
+    .map(function (p, i) { return { x: p[0], y: p[1], c: i % 2 ? OR : ROUGE, ph: i * 1.9, v: 1.6 + (i % 3) * .5 }; });
+
+  // ---- quatre trajets, comme dans Adèle ; un nouveau sapin toutes les 10 s
+  var TRAJETS = ["bord", "diagDroite", "diagGauche", "milieu"], dernier = "", passages = [], prochain = 0, premiers = 0;
+  function nouveau() {
+    var sens = Math.random() < .5 ? 1 : -1, t = Math.round(160 * k * dpr), m = t, sorte, a, b;
+    do { sorte = TRAJETS[Math.floor(Math.random() * TRAJETS.length)]; } while (sorte === dernier);
+    dernier = sorte;
+    if (sorte === "bord") {
+      var y0 = H * (Math.random() < .5 ? .10 + Math.random() * .14 : .76 + Math.random() * .14);
+      a = [-m, y0]; b = [W + m, y0 + (Math.random() - .5) * H * .12];
+    } else if (sorte === "milieu") {
+      var y1 = H * (.44 + Math.random() * .12); a = [-m, y1]; b = [W + m, y1 + (Math.random() - .5) * H * .08];
+    } else {
+      var cote = sorte === "diagDroite";
+      a = [W * (cote ? .70 + Math.random() * .06 : .24 - Math.random() * .06), -m];
+      b = [W * (cote ? 1 : 0) + (cote ? m : -m), H + m];
+    }
+    if (sens < 0) { var z = a; a = b; b = z; }
+    return { sens: sens, taille: t, a: a, b: b, t0: performance.now(), duree: 32000 + Math.random() * 10000,
+             a0: Math.random() * 6.28, ph: Math.random() * 6.28 };
+  }
+  function dessineUn(p, maintenant) {
+    var t = (maintenant - p.t0) / p.duree;
+    if (!image || tailleImage !== p.taille) { image = dessineSapin(p.taille); tailleImage = p.taille; }
+    var dx = p.b[0] - p.a[0], dy = p.b[1] - p.a[1], L = Math.hypot(dx, dy) || 1;
+    var flotte = Math.sin(t * Math.PI * 2) * p.taille * .15;
+    var x = p.a[0] + dx * t - dy / L * flotte, y = p.a[1] + dy * t + dx / L * flotte;
+    var angle = p.a0 + p.sens * (maintenant - p.t0) / 1000 * (2 * Math.PI / 24);   // un tour en 24 s
+    var Hs = p.taille, s = maintenant / 1000;
+    cx.save(); cx.translate(x, y); cx.rotate(angle); cx.globalAlpha = 1;
+    cx.drawImage(image, -image.width / 2, -Hs / 2);
+    BOULES.forEach(function (b) {
+      var allume = .5 + .5 * Math.sin(s * b.v + b.ph + p.ph), bx = b.x * Hs, by = (b.y - .5) * Hs, r = Hs * .032;
+      var R = b.c[0], V = b.c[1], B = b.c[2];
+      cx.globalAlpha = .55 * allume;
+      var h = cx.createRadialGradient(bx, by, 0, bx, by, r * 3.4);
+      h.addColorStop(0, "rgba(" + R + "," + V + "," + B + ",1)"); h.addColorStop(1, "rgba(" + R + "," + V + "," + B + ",0)");
+      cx.fillStyle = h; cx.beginPath(); cx.arc(bx, by, r * 3.4, 0, 6.2832); cx.fill();
+      cx.globalAlpha = 1;
+      var q = .45 + .55 * allume;
+      cx.fillStyle = "rgb(" + Math.round(R * q) + "," + Math.round(V * q) + "," + Math.round(B * q) + ")";
+      cx.beginPath(); cx.arc(bx, by, r, 0, 6.2832); cx.fill();
+      cx.fillStyle = "rgba(255,255,255," + (.25 + .5 * allume) + ")";
+      cx.beginPath(); cx.arc(bx - r * .35, by - r * .35, r * .3, 0, 6.2832); cx.fill();
+    });
+    cx.restore();
+  }
+
+  // ---- étoiles jaunes à queue : une toutes les 4 à 8 s, d'un bord à un autre, en tournant
+  function branches(r) {
+    cx.beginPath();
+    for (var q = 0; q < 10; q++) { var a = -Math.PI / 2 + q * Math.PI / 5, l = q % 2 ? r * .42 : r; cx.lineTo(Math.cos(a) * l, Math.sin(a) * l); }
+    cx.closePath();
+  }
+  function etoileDoree(x, y, r, angle, brille) {
+    cx.save(); cx.translate(x, y); cx.rotate(angle);
+    cx.globalAlpha = .25 + .45 * brille;
+    var g = cx.createRadialGradient(0, 0, 0, 0, 0, r * 2.6);
+    g.addColorStop(0, "rgba(255,233,160,1)"); g.addColorStop(1, "rgba(255,213,74,0)");
+    cx.fillStyle = g; cx.beginPath(); cx.arc(0, 0, r * 2.6, 0, 6.2832); cx.fill();
+    cx.globalAlpha = .7 + .3 * brille; cx.fillStyle = "#FFD54A";
+    branches(r * (.9 + .12 * brille)); cx.fill();
+    cx.restore();
+  }
+  var enRoute = [], suivante = 0;                        // la première étoile part dès l'ouverture
+  function bordAuHasard(m) {
+    var c = Math.floor(Math.random() * 4), u = Math.random();
+    return c === 0 ? [-m, H * u] : c === 1 ? [W + m, H * u] : c === 2 ? [W * u, -m] : [W * u, H + m];
+  }
+  function voyageuses(maintenant) {
+    if (maintenant >= suivante) {
+      var r = (14 + Math.random() * 10) * k * dpr, m = r * 3, a = bordAuHasard(m), b = bordAuHasard(m);
+      for (var q = 0; q < 10 && Math.hypot(b[0] - a[0], b[1] - a[1]) < Math.min(W, H) * .8; q++) b = bordAuHasard(m);
+      enRoute.push({ a: a, b: b, r: r, t0: maintenant, duree: 14000 + Math.random() * 10000, a0: Math.random() * 6.28,
+                     tour: (Math.random() < .5 ? 1 : -1) * (.6 + Math.random() * .8), ph: Math.random() * 6.28 });
+      suivante = maintenant + 4000 + Math.random() * 4000;
+    }
+    enRoute = enRoute.filter(function (e) { return maintenant - e.t0 < e.duree; });
+    var s = maintenant / 1000;
+    enRoute.forEach(function (e) {
+      var t = (maintenant - e.t0) / e.duree, x = e.a[0] + (e.b[0] - e.a[0]) * t, y = e.a[1] + (e.b[1] - e.a[1]) * t;
+      var dx = e.b[0] - e.a[0], dy = e.b[1] - e.a[1], L = Math.hypot(dx, dy) || 1, q = e.r * 7;
+      var tr = cx.createLinearGradient(x, y, x - dx / L * q, y - dy / L * q);                    // la queue
+      tr.addColorStop(0, "rgba(255,213,74,.55)"); tr.addColorStop(1, "rgba(255,213,74,0)");
+      cx.globalAlpha = 1; cx.strokeStyle = tr; cx.lineWidth = e.r * .5; cx.lineCap = "round";
+      cx.beginPath(); cx.moveTo(x, y); cx.lineTo(x - dx / L * q, y - dy / L * q); cx.stroke();
+      etoileDoree(x, y, e.r, e.a0 + e.tour * (maintenant - e.t0) / 1000, .5 + .5 * Math.sin(s * 2.2 + e.ph));
+    });
+    cx.globalAlpha = 1;
+  }
+
+  function image_suivante() {
+    var maintenant = performance.now();
+    cx.clearRect(0, 0, W, H);
+    // à l'ouverture : le premier sapin est déjà entré dans l'écran, le deuxième suit 4 s après, puis un toutes les 10 s
+    if (maintenant >= prochain) {
+      var p = nouveau(); if (premiers === 0) p.t0 -= p.duree * .12;
+      passages.push(p); prochain = maintenant + (premiers++ === 0 ? 4000 : 10000); }
+    passages = passages.filter(function (p) { return maintenant - p.t0 < p.duree; });
+    passages.forEach(function (p) { dessineUn(p, maintenant); });
+    voyageuses(maintenant);
+    requestAnimationFrame(image_suivante);
+  }
+  // onglet caché puis revenu : on repart proprement au lieu de tout lâcher d'un coup
+  document.addEventListener("visibilitychange", function () {
+    if (!document.hidden) { var n = performance.now(); prochain = Math.max(prochain, n + 1500); suivante = Math.max(suivante, n + 1000); }
+  });
+  function demarre() {
+    document.body.appendChild(toile); taille();
+    addEventListener("resize", taille);
+    requestAnimationFrame(image_suivante);
+  }
+  if (document.body) demarre(); else document.addEventListener("DOMContentLoaded", demarre);
+  window.noelMaintenant = function () { prochain = 0; suivante = 0; };   // pour l'essai : un sapin et une étoile tout de suite
+})();
+</script>
+<!-- Compteur de visites GoatCounter (site cap555eu), domaine ajouté au chemin -->
+<script>
+    window.goatcounter = {
+        path: function(p) { return location.host + p }
+    }
+</script>
+<script data-goatcounter="https://cap555eu.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
