@@ -30,7 +30,10 @@
 (function(){
   var memo = null;
   try { memo = localStorage.getItem('theme-cap555'); } catch(e) {}
-  var sombre = memo ? memo === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+  // #sombre : on vient d'une appli qui n'a que le mode sombre (ChromaSalus et les suivantes)
+  var vient = location.hash === '#sombre';
+  var sombre = vient || (memo ? memo === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches);
+  if (vient) document.querySelectorAll('meta[name="theme-color"]').forEach(function(m){ m.content = '#07103A'; });
   document.documentElement.setAttribute('data-theme', sombre ? 'dark' : 'light');
 })();
 </script>
@@ -162,9 +165,14 @@ html[data-theme="dark"] .pied a{color:#FFD21F}
       <h2>Données personnelles</h2>
       <p>Aucune appli ne demande d’inscription ni de compte. Ce que vous saisissez (fiches, tirages, motifs, ouvrages, photos) reste enregistré dans votre propre appareil, dans le stockage de votre navigateur. Rien n’est envoyé à l’éditeur ni à personne d’autre.</p>
       <p>Pour tout effacer, il suffit de supprimer les données du site dans les réglages de votre navigateur.</p>
+      <p>ChromaSalus garde vos derniers réglages dans votre appareil. L’image de fond d’écran est fabriquée dans votre appareil : elle n’est envoyée nulle part.</p>
       <p>Le Compteur de mailles utilise le micro seulement après votre accord. La voix est reconnue dans votre appareil : elle n’est ni enregistrée ni envoyée.</p>
     </section>
 
+    <section>
+      <h2>Santé</h2>
+      <p>ChromaSalus propose un moment de détente. Elle ne remplace pas un avis ni un traitement médical.</p>
+    </section>
     <section>
       <h2>Mesure d’audience</h2>
       <p>Le nombre de visites est compté avec GoatCounter, sans cookie et sans conserver votre adresse IP. Ces statistiques sont anonymes et servent seulement à savoir quelles pages sont consultées. Les données sont hébergées dans l’Union européenne (Finlande et Allemagne).</p>
@@ -207,7 +215,7 @@ html[data-theme="dark"] .pied a{color:#FFD21F}
   // Sans choix enregistré, la page suit le téléphone ou l'ordinateur quand il change de mode.
   var systeme = window.matchMedia('(prefers-color-scheme: dark)');
   function suitSysteme(e){
-    if (memo) return;
+    if (memo || location.hash === '#sombre') return;
     sombre = e.matches;
     applique();
     if (sombre) ciel();

@@ -11,6 +11,7 @@
 <meta property="og:locale" content="fr_FR">
 <meta property="og:title" content="Les applis de Cap555.eu">
 <meta property="og:description" content="Gratuites, sans compte, sans publicité. À utiliser en ligne, sur téléphone comme sur ordinateur.">
+<link rel="canonical" href="https://cap555.eu/">
 <meta property="og:url" content="https://cap555.eu/">
 <meta property="og:image" content="https://cap555.eu/partage.png">
 <meta property="og:image:width" content="1200">
@@ -94,7 +95,11 @@ h1{font-family:Georgia,"Noto Serif","DejaVu Serif",serif;font-size:1.8rem;margin
 
 .intro{margin:20px 0 22px}
 .intro h2{margin:0 0 5px;font-family:Georgia,"Noto Serif",serif;font-size:1.3rem;color:var(--ink)}
-.intro p{margin:0;font-size:.96rem;color:var(--soft)}
+.intro p{margin:0;font-size:.96rem;color:var(--soft);text-wrap:pretty}
+.intro details{margin-top:6px}   /* 26/12 : l'explication « sans connexion », dépliée au toucher */
+.intro summary{width:fit-content;padding:8px 0;cursor:pointer;font-size:.96rem;font-weight:700}
+.intro summary::marker{color:#F0433A}
+html[data-theme="dark"] .intro summary::marker{color:#FFD21F}
 
 .grille{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
 .appli{display:flex;flex-direction:column;gap:6px;padding:20px;border-radius:22px;
@@ -109,6 +114,9 @@ h1{font-family:Georgia,"Noto Serif","DejaVu Serif",serif;font-size:1.8rem;margin
 .a2{background:linear-gradient(120deg,#2D3185 0%,#CC4A00 100%)}   /* 06/12 : Numérologie, indigo et orange de l'appli */
 .a3{background:linear-gradient(120deg,#2F5FD0 0%,#D42A2A 100%)}   /* 06/12 : Mosaïque, bleu et rouge de l'appli */
 .a4{background:linear-gradient(120deg,#0E3B2A 0%,#13623F 50%,#9E1C22 100%)}   /* 04/12 : Compteur de mailles, couleurs de l'appli */
+/* 26/12 : ChromaSalus, du jaune d'or au bleu nuit (Christine) ; orangé et violet entre les deux, sinon le mélange tourne au kaki */
+.a6{background:linear-gradient(120deg,#FFC01F 0%,#FFC01F 60%,#FF9A3D 69%,#D9568A 77%,#6A3AA6 82%,#16206E 88%,#111A5C 100%);color:#0B1240;text-shadow:none}
+.a6 .quoi{max-width:82%}   /* le texte reste sur l'or */
 .a5{background:linear-gradient(120deg,#0d1b2a 0%,#1d3a57 45%,#c9602a 100%)}   /* 06/12 : Géomancie, ciel de nuit et sable */
 
 .ailleurs{margin:26px auto 0;max-width:640px;color:var(--ink);font-size:.96rem;text-align:center}
@@ -132,7 +140,7 @@ html[data-theme="dark"] .pied a{color:#FFD21F}
   <header class="top">
     <div class="grow">
       <h1>Les applis de Cap555.eu</h1>
-      <div class="sub">À utiliser en ligne, sur téléphone comme sur ordinateur.</div>
+      <div class="sub">À utiliser avec ou sans connexion, sur téléphone comme sur ordinateur.</div>
     </div>
     <button class="iconbtn" id="bascule" type="button"
             aria-label="Basculer entre le mode clair et le mode sombre">🌙</button>
@@ -141,8 +149,13 @@ html[data-theme="dark"] .pied a{color:#FFD21F}
   <main>
   <section class="intro">
     <h2>Gratuites, sans compte, sans publicité</h2>
-    <p>Aucune de ces applis ne demande d'inscription et aucune ne collecte de données.
-       Tout se passe dans votre navigateur.</p>
+    <p>Aucune de ces applis ne demande d'inscription. Tout ce que vous y écrivez reste dans votre appareil
+       et n'est partagé avec personne.</p>
+    <details>
+      <summary>Elles marchent aussi sans connexion</summary>
+      <p>Installez l'appli qui vous plaît depuis le menu de votre navigateur et ouvrez-la une première fois avec Internet.
+         Ensuite, elle s'ouvre partout, même sans connexion.</p>
+    </details>
   </section>
 
   <nav class="grille" aria-label="Liste des applis">
@@ -178,6 +191,12 @@ html[data-theme="dark"] .pied a{color:#FFD21F}
       <span class="nom">Géomancie</span>
       <span class="quoi">La science de la terre. Tirage selon Agrippa, le système
         mandingue, la géomancie ouest-africaine ou le Fa, puis la lecture.</span>
+      <span class="ouvrir">Ouvrir →</span>
+    </a>
+    <a class="appli a6" href="https://chromasalus.cap555.eu/">
+      <span class="nom">ChromaSalus</span>
+      <span class="quoi">Une couleur ou une humeur, et sa lumière remplit votre écran.
+        Pour traverser les heures sombres de l'hiver.</span>
       <span class="ouvrir">Ouvrir →</span>
     </a>
 
